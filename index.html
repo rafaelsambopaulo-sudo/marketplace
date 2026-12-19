@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111827" />
+    <title>Mercado Leste — Tudo perto de você</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Mercado Leste">
+        <span class="brand-mark">M</span>
+        <span>Mercado Leste</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a class="active" href="#produtos">Produtos</a>
+        <a href="#categorias">Categorias</a>
+        <a href="#ofertas">Ofertas</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button" id="searchToggle" aria-label="Pesquisar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+        </button>
+        <button class="cart-button" id="cartButton" aria-label="Abrir carrinho">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 7H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+          <span>Carrinho</span>
+          <b id="cartCount">0</b>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="ofertas">
+        <div class="hero-copy">
+          <p class="eyebrow">Entrega em até 30 minutos</p>
+          <h1>O mercado inteiro,<br /><em>na sua porta.</em></h1>
+          <p class="hero-description">Escolha seus favoritos e receba frescos em casa. Qualidade, preço justo e entrega rápida.</p>
+          <form class="search-box" id="searchForm">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+            <input id="searchInput" type="search" placeholder="O que você está procurando?" aria-label="Pesquisar produtos" />
+            <button type="submit">Buscar</button>
+          </form>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-sun"></div>
+          <div class="basket">
+            <div class="bag-handle"></div>
+            <div class="produce produce-1"></div>
+            <div class="produce produce-2"></div>
+            <div class="produce produce-3"></div>
+            <div class="bag"></div>
+          </div>
+          <div class="leaf leaf-1"></div>
+          <div class="leaf leaf-2"></div>
+        </div>
+      </section>
+
+      <section class="categories" id="categorias">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Comece por aqui</p>
+            <h2>Explore as categorias</h2>
+          </div>
+        </div>
+        <div class="category-grid">
+          <button class="category-card active" data-category="Todos"><span class="category-icon">🛍️</span><span>Todos</span></button>
+          <button class="category-card" data-category="Frutas"><span class="category-icon">🍊</span><span>Frutas</span></button>
+          <button class="category-card" data-category="Vegetais"><span class="category-icon">🥬</span><span>Vegetais</span></button>
+          <button class="category-card" data-category="Padaria"><span class="category-icon">🥐</span><span>Padaria</span></button>
+          <button class="category-card" data-category="Laticínios"><span class="category-icon">🥛</span><span>Laticínios</span></button>
+          <button class="category-card" data-category="Mercearia"><span class="category-icon">🥫</span><span>Mercearia</span></button>
+        </div>
+      </section>
+
+      <section class="products-section" id="produtos">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Escolhas frescas</p>
+            <h2>Mais vendidos</h2>
+          </div>
+          <button class="filter-button" id="filterButton" aria-label="Mostrar todos os produtos">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>
+            Filtros
+          </button>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+        <p class="empty-state" id="emptyState" hidden>Nenhum produto encontrado.</p>
+      </section>
+    </main>
+
+    <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+      <div class="cart-header">
+        <h2>Seu carrinho</h2>
+        <button class="icon-button" id="closeCart" aria-label="Fechar carrinho">×</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-footer">
+        <div class="cart-total"><span>Total</span><strong id="cartTotal">R$ 0,00</strong></div>
+        <button class="checkout-button" id="checkoutButton">Finalizar compra</button>
+      </div>
+    </aside>
+    <div class="overlay" id="overlay"></div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">Produto adicionado</div>
+    <script src="app.js"></script>
+  </body>
+</html>
